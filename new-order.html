@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yeni Sifariş | BizPlan.ai</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--bg-surface);
+        border-right: 1px solid var(--border-subtle);
+        padding: 32px 24px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: var(--text-muted);
+        text-decoration: none;
+        border-radius: 12px;
+        transition: var(--transition-fast);
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: var(--brand-light);
+        color: var(--brand-primary);
+      }
+
+      /* Drag & Drop Area */
+      .upload-area {
+        border: 2px dashed var(--border-subtle);
+        border-radius: 16px;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition-fast);
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .upload-area:hover,
+      .upload-area.dragover {
+        border-color: var(--brand-primary);
+        background: var(--brand-light);
+      }
+
+      .file-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--bg-surface);
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-top: 8px;
+        border: 1px solid var(--border-subtle);
+      }
+    </style>
+  </head>
+  <body class="dashboard-grid">
+    <aside class="sidebar">
+      <div
+        style="
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin-bottom: 40px;
+          padding-left: 16px;
+        "
+      >
+        BizPlan<span style="color: var(--brand-primary)">.ai</span>
+      </div>
+      <nav style="flex: 1">
+        <a href="dashboard.html" class="nav-link">📊 Ümumi Baxış</a>
+        <a href="new-order.html" class="nav-link active">➕ Yeni Sifariş</a>
+        <a href="#" class="nav-link">📁 Sənədlərim</a>
+      </nav>
+    </aside>
+
+    <main style="padding: 40px; max-width: 1000px">
+      <header style="margin-bottom: 32px">
+        <h1 style="font-size: 2rem; font-weight: 700; margin-bottom: 8px">
+          Yeni Sifariş Yarat
+        </h1>
+        <p style="color: var(--text-muted)">
+          İdeyanızı və tələblərinizi detallı şəkildə qeyd edin.
+        </p>
+      </header>
+
+      <form id="newOrderForm" class="glass-card">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px">
+          <div class="form-group">
+            <label class="form-label">Biznesin Adı</label>
+            <input
+              type="text"
+              id="bizName"
+              name="businessName"
+              class="form-control"
+              placeholder="Məs: EcoTech Solutions"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Sektor</label>
+            <select
+              id="bizSector"
+              name="sector"
+              class="form-control"
+              required
+              style="appearance: none"
+            >
+              <option value="">Sektor seçin...</option>
+              <option value="Tarix/Kənd Təsərrüfatı">
+                Aqrar / Kənd Təsərrüfatı
+              </option>
+              <option value="Texnologiya/SaaS">Texnologiya / SaaS</option>
+              <option value="Ekoloji Sistemlər">
+                Ekoloji Sistemlər / Yaşıl Enerji
+              </option>
+              <option value="Xidmət">Xidmət / Retail</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label"
+            >Biznes İdeyası (Məhsul, Bazar, Rəqiblər və Gəlir Modeli)</label
+          >
+          <textarea
+            id="bizDescription"
+            name="description"
+            class="form-control"
+            placeholder="İdeyanızı ətraflı təsvir edin..."
+            style="min-height: 200px; resize: vertical"
+            required
+          ></textarea>
+          <div
+            style="display: flex; justify-content: flex-end; margin-top: 8px"
+          >
+            <span
+              id="wordCounter"
+              style="font-size: 0.85rem; color: var(--text-muted)"
+              >0 / 3000 söz</span
+            >
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 32px">
+          <label class="form-label"
+            >Əlavə Materiallar (Pitch Deck, Maliyyə, Logo)</label
+          >
+          <div id="dropZone" class="upload-area">
+            <div style="font-size: 2rem; margin-bottom: 12px">📄</div>
+            <h3 style="font-size: 1.1rem; margin-bottom: 8px">
+              Faylları bura sürükləyin və ya klikləyin
+            </h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem">
+              Maks: 20 fayl, Hər biri maks 25MB (PDF, DOCX, XLSX)
+            </p>
+            <input type="file" id="fileInput" multiple style="display: none" />
+          </div>
+          <div id="fileList" style="margin-top: 16px"></div>
+        </div>
+
+        <button
+          type="submit"
+          id="submitOrderBtn"
+          class="btn btn-primary"
+          style="
+            width: 100%;
+            margin-top: 24px;
+            padding: 16px;
+            font-size: 1.1rem;
+          "
+          disabled
+        >
+          Təsdiqlə və Göndər
+        </button>
+      </form>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

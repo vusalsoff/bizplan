@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | BizPlan.ai</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* Dashboard-a xüsusi əlavələr */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 100vh;
+      }
+      .sidebar {
+        background: var(--bg-surface);
+        border-right: 1px solid var(--border-subtle);
+        padding: 32px 24px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        color: var(--text-muted);
+        text-decoration: none;
+        border-radius: 12px;
+        transition: var(--transition-fast);
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+      .nav-link:hover,
+      .nav-link.active {
+        background: var(--brand-light);
+        color: var(--brand-primary);
+      }
+      .stat-card {
+        padding: 24px;
+      }
+      .stat-value {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-top: 8px;
+      }
+
+      /* Cədvəl Dizaynı */
+      .table-container {
+        overflow-x: auto;
+        margin-top: 24px;
+        border-radius: 16px;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-glass);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+      th {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        font-weight: 500;
+        font-size: 0.9rem;
+        background: rgba(0, 0, 0, 0.2);
+      }
+      td {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-main);
+        font-size: 0.95rem;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tr:hover td {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+      }
+      .badge-pending {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+      }
+      .badge-success {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+      }
+    </style>
+  </head>
+  <body class="dashboard-grid">
+    <aside class="sidebar">
+      <div
+        style="
+          font-size: 1.5rem;
+          font-weight: 700;
+          margin-bottom: 40px;
+          padding-left: 16px;
+        "
+      >
+        BizPlan<span style="color: var(--brand-primary)">.ai</span>
+      </div>
+
+      <nav style="flex: 1">
+        <a href="dashboard.html" class="nav-link active">📊 Ümumi Baxış</a>
+        <a href="new-order.html" class="nav-link">➕ Yeni Sifariş</a>
+        <a href="#" class="nav-link">📁 Sənədlərim</a>
+        <a href="#" class="nav-link">⚙️ Tənzimləmələr</a>
+      </nav>
+
+      <div
+        style="
+          margin-top: auto;
+          padding-top: 24px;
+          border-top: 1px solid var(--border-subtle);
+        "
+      >
+        <div
+          style="
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-left: 16px;
+          "
+        >
+          <div
+            style="
+              width: 40px;
+              height: 40px;
+              border-radius: 50%;
+              background: var(--brand-primary);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-weight: bold;
+              font-size: 1.2rem;
+            "
+          >
+            👤
+          </div>
+          <div>
+            <div
+              id="userNameDisplay"
+              style="font-weight: 600; font-size: 0.95rem"
+            >
+              İstifadəçi
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted)">
+              Premium Plan
+            </div>
+          </div>
+        </div>
+        <button
+          id="logoutBtn"
+          class="btn btn-outline"
+          style="
+            width: 100%;
+            border-color: rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+          "
+        >
+          🚪 Çıxış et
+        </button>
+      </div>
+    </aside>
+
+    <main style="padding: 40px">
+      <header class="flex-between" style="margin-bottom: 40px">
+        <div>
+          <h1 style="font-size: 2rem; font-weight: 700; margin-bottom: 8px">
+            Dashboard
+          </h1>
+          <p style="color: var(--text-muted)">
+            Sifarişlərinizin statusunu və statistikalarını izləyin.
+          </p>
+        </div>
+        <button
+          class="btn btn-primary"
+          onclick="window.location.href = 'new-order.html'"
+        >
+          Yeni Biznes Plan
+        </button>
+      </header>
+
+      <div
+        style="
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+          margin-bottom: 40px;
+        "
+      >
+        <div class="glass-card stat-card">
+          <div style="color: var(--text-muted); font-size: 0.9rem">
+            Ümumi Sifarişlər
+          </div>
+          <div class="stat-value">3</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div style="color: var(--text-muted); font-size: 0.9rem">
+            Hazırlanma Mərhələsində
+          </div>
+          <div class="stat-value" style="color: var(--warning)">1</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div style="color: var(--text-muted); font-size: 0.9rem">
+            Tamamlanmış
+          </div>
+          <div class="stat-value" style="color: var(--success)">2</div>
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 16px">
+        Son Sifarişlər
+      </h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Sifariş ID</th>
+              <th>Biznes Adı</th>
+              <th>Sektor</th>
+              <th>Tarix</th>
+              <th>Status</th>
+              <th>Əməliyyat</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

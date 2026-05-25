@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş | BizPlan.ai</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="flex-center"
+    style="
+      min-height: 100vh;
+      padding: 20px;
+      background: radial-gradient(
+        circle at 50% 100%,
+        rgba(16, 185, 129, 0.1) 0%,
+        var(--bg-deep) 60%
+      );
+    "
+  >
+    <div
+      class="glass-card animate-up"
+      style="width: 100%; max-width: 420px; position: relative"
+    >
+      <a
+        href="index.html"
+        style="
+          position: absolute;
+          top: 24px;
+          left: 24px;
+          color: var(--text-muted);
+          text-decoration: none;
+          font-size: 0.9rem;
+          display: flex;
+          align-items: center;
+          gap: 4px;
+        "
+      >
+        <span>←</span> Ana səhifə
+      </a>
+
+      <div style="text-align: center; margin-bottom: 32px; margin-top: 20px">
+        <div style="font-size: 1.8rem; font-weight: 700">
+          BizPlan<span style="color: var(--brand-primary)">.ai</span>
+        </div>
+        <p class="text-muted" style="margin-top: 8px">
+          İdarəetmə panelinə daxil olun
+        </p>
+      </div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email adresi</label>
+          <input
+            type="email"
+            id="loginEmail"
+            name="email"
+            class="form-control"
+            placeholder="ad@shirkat.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <div class="flex-between" style="margin-bottom: 8px">
+            <label class="form-label" style="margin-bottom: 0">Şifrə</label>
+            <a
+              href="#"
+              style="
+                color: var(--brand-primary);
+                font-size: 0.85rem;
+                text-decoration: none;
+              "
+              >Şifrəni unutmusuz?</a
+            >
+          </div>
+          <input
+            type="password"
+            id="loginPassword"
+            name="password"
+            class="form-control"
+            placeholder="••••••••"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="loginSubmitBtn"
+          class="btn btn-primary"
+          style="width: 100%; margin-top: 10px"
+        >
+          Daxil ol
+        </button>
+      </form>
+
+      <div style="text-align: center; margin-top: 24px; font-size: 0.95rem">
+        <span class="text-muted">Hesabınız yoxdur?</span>
+        <a
+          href="register.html"
+          style="
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-weight: 500;
+          "
+          >Qeydiyyatdan keçin</a
+        >
+      </div>
+    </div>
+
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>
